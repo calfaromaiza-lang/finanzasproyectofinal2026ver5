@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poli Plásticos Peninsular — Diagnóstico Financiero 2025–2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#04111e;
+  --bg2:#071928;
+  --bg3:#0a2033;
+  --card:#0d2740;
+  --card2:#102e4a;
+  --border:#1a4060;
+  --accent:#00c8ff;
+  --accent2:#0057ff;
+  --accent3:#00ffc8;
+  --red:#ff4060;
+  --yellow:#ffcc00;
+  --green:#00e87d;
+  --text:#b0cbdc;
+  --text-muted:#638fa9;
+  --title:#ffffff;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;}
+body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;overflow:hidden;height:100vh;}
+.presentation-container{position:relative;width:100vw;height:100vh;}
+.slide{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s ease;display:flex;align-items:center;justify-content:center;padding:40px 100px;}
+.slide.active{opacity:1;visibility:visible;}
+.slide-inner{width:100%;max-width:1200px;height:100%;display:flex;flex-direction:column;justify-content:center;position:relative;}
+.slide-label{position:absolute;top:-10px;left:0;font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:3px;font-weight:500;}
+h1,h2,h3{font-family:'Syne',sans-serif;color:var(--title);font-weight:700;}
+h1{font-size:48px;line-height:1.1;margin-bottom:20px;font-weight:800;letter-spacing:-1px;}
+h2{font-size:32px;line-height:1.2;margin-bottom:25px;letter-spacing:-0.5px;}
+p{font-size:14px;line-height:1.6;color:var(--text-muted);margin-bottom:20px;}
+.accent-text{color:var(--accent);}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;position:relative;overflow:hidden;}
+.card h3{font-size:18px;margin-bottom:12px;color:var(--accent3);}
+.metrics-list{list-style:none;margin-top:15px;}
+.metrics-list li{font-size:13px;padding:8px 0;border-bottom:1px dashed rgba(26,64,96,0.4);display:flex;justify-content:space-between;}
+.metrics-list li:last-child{border:none;}
+.value-highlight{font-weight:500;color:var(--title);}
+.value-negative{color:var(--red);}
+.value-positive{color:var(--green);}
+.chart-container{position:relative;width:100%;height:320px;margin-top:15px;}
+.nav-controls{position:absolute;bottom:30px;right:40px;display:flex;gap:12px;z-index:100;}
+.nav-btn{background:var(--card2);border:1px solid var(--border);color:var(--text);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;font-size:14px;}
+.nav-btn:hover{background:var(--accent);border-color:var(--accent);color:var(--bg);}
+.progress-bar-container{position:absolute;bottom:0;left:0;width:100%;height:4px;background:rgba(26,64,96,.2);z-index:100;}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .3s ease;}
+.badge{display:inline-block;padding:4px 8px;font-size:10px;border-radius:4px;font-weight:500;text-transform:uppercase;margin-bottom:10px;}
+.badge-alert{background:rgba(255,64,96,.15);color:var(--red);border:1px solid rgba(255,64,96,.3);}
+.badge-success{background:rgba(0,232,125,.15);color:var(--green);border:1px solid rgba(0,232,125,.3);}
+</style>
+</head>
+<body>
+
+<div class="presentation-container">
+  
+  <div class="slide active" id="slide-portada">
+    <div class="slide-inner">
+      <div class="badge badge-alert">Reporte Financiero de Alta Dirección</div>
+      <h1>POLI PLÁSTICOS<br>PENINSULAR <span class="accent-text">S.A. DE C.V.</span></h1>
+      <p style="font-size:16px; max-width:700px;">Diagnóstico del colapso de rentabilidad operativa (2024–2025) y Modelo de Simulación Estructural para el rescate de liquidez corporativa en el ejercicio proyectado 2026.</p>
+      <div style="margin-top:40px; font-size:12px; color:var(--text-muted); border-top:1px solid var(--border); padding-top:20px; max-width:400px;">
+        <span style="color:var(--title)">Consultores Estratégicos:</span><br>
+        • Dionee Camila Alfaro Maiza<br>• Bárbara Regina Aceves Pérez<br>• Gregorio Cabrera Cervera
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" id="slide-resultados">
+    <div class="slide-inner">
+      <div class="slide-label">Módulo 04</div>
+      <h2>Estado de Resultados Proyectado <span class="accent-text">2026</span></h2>
+      <div class="grid-2">
+        <div>
+          <p>Visualización integrada del comportamiento mensual de la rentabilidad para el ejercicio 2026. Los datos graficados corresponden estrictamente a la estructura de presupuesto plano construida en sus hojas de modelado corporativo.</p>
+          <ul class="metrics-list" style="margin-top:20px;">
+            <li><span>Ventas Totales Anuales Presupuestadas</span><span class="value-highlight">$99,234,845</span></li>
+            <li><span>Costo de Venta Consolidado Anual</span><span class="value-highlight">$52,136,684</span></li>
+            <li><span>Utilidad Bruta Acumulada (Margen 47.5%)</span><span class="value-highlight">$47,098,160</span></li>
+            <li><span>EBITDA Anualizado Acumulado</span><span class="value-highlight">$17,427,999</span></li>
+            <li><span>Utilidad Neta del Ejercicio Consolidada</span><span class="value-highlight">$6,781,153</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Evolución Mensual del Margen y Utilidades 2026</h3>
+          <div class="chart-container">
+            <canvas id="chart-resultados"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" id="slide-diagnostico">
+    <div class="slide-inner">
+      <div class="slide-label">Módulo 05</div>
+      <h2>Diagnóstico de Operación Radar <span class="accent-text">2024 vs 2025</span></h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Matriz de Desempeño Multidimensional</h3>
+          <div class="chart-container">
+            <canvas id="chart-radar"></canvas>
+          </div>
+        </div>
+        <div>
+          <p>El análisis radial demuestra que a pesar del incremento en el volumen de ventas, la salud financiera sufrió una degradación estructural crítica en las variables clave de liquidez y gestión de cartera.</p>
+          <div class="badge badge-alert" style="margin-top:15px;">Brecha Crítica Identificada</div>
+          <p style="font-size:13px; margin-top:5px;">El desajuste severo entre el plazo de recaudación comercial impuesto por el cliente principal (75 días promedio) y el ciclo de pago exigido por proveedores de resina internacionales (24 días) generó un estrangulamiento de los saldos disponibles en bancos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" id="slide-proyeccion-base">
+    <div class="slide-inner">
+      <div class="slide-label">Módulo 07</div>
+      <h2>Proyección del Flujo de Caja <span class="accent-text">Escenario Inercial</span></h2>
+      <div class="grid-2">
+        <div>
+          <p>Modelado del saldo neto acumulado en la cuenta de bancos si la compañía continúa operando bajo las condiciones de negocio históricas sin implementar políticas de reingeniería estructural.</p>
+          <div class="card" style="border-left: 4px solid var(--red); margin-top:20px;">
+            <h3 style="color:var(--red);">Riesgo de Insolvencia Extrema</h3>
+            <p style="font-size:13px; margin-bottom:0;">La trayectoria inercial rompe la disponibilidad operativa de efectivo desde los primeros meses, profundizándose continuamente hasta proyectar un déficit de caja destructivo de hasta <span class="value-negative" style="font-weight:600;">-$12,033,330</span> al cierre de diciembre.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Evolución de Caja Acumulada (Sin Plan de Acción)</h3>
+          <div class="chart-container">
+            <canvas id="chart-base"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" id="slide-proyeccion-plan">
+    <div class="slide-inner">
+      <div class="slide-label">Módulo 08</div>
+      <h2>Proyección del Flujo de Caja <span class="accent-text">Con Plan de Acción</span></h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Simulación de Trayectorias de Caja Acumulada</h3>
+          <div class="chart-container">
+            <canvas id="chart-comparativo"></canvas>
+          </div>
+        </div>
+        <div>
+          <p>Inclusión del impacto financiero integrado de las iniciativas estratégicas autorizadas (Pronto Pago, reingeniería de consultorías externas y financiamiento del activo fijo ecológico).</p>
+          <div class="badge badge-success">Mitigación del Riesgo Financiero</div>
+          <p style="font-size:13px; margin-top:5px;">La visualización lineal mapea los números puros calculados de forma idéntica en su <strong>Hoja 3</strong> de Excel. Se constata la contención matemática de los saldos rojos profundos corporativos, validando la sustentabilidad operativa del plan formulado por la dirección.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="nav-controls">
+  <button class="nav-btn" id="btn-prev" title="Anterior (Flecha Izquierda)"><i class="fas fa-chevron-left"></i></button>
+  <button class="nav-btn" id="btn-next" title="Siguiente (Flecha Derecha)"><i class="fas fa-chevron-right"></i></button>
+</div>
+
+<div class="progress-bar-container">
+  <div class="progress-bar" id="progress"></div>
+</div>
+
+<script>
+// ── SISTEMA INTEGRAL DE DESPLAZAMIENTO (SLIDES) ───────────────────
+const slides = document.querySelectorAll('.slide');
+let currentSlideIndex = 0;
+
+function updateSlides() {
+  slides.forEach((slide, idx) => {
+    if (idx === currentSlideIndex) {
+      slide.classList.add('active');
+      // Inicializar gráficos específicos al entrar al slide
+      initChart(slide.id.replace('slide-', ''));
+    } else {
+      slide.classList.remove('active');
+    }
+  });
+  
+  // Actualizar la barra de progreso inferior
+  const progress = document.getElementById('progress');
+  if (progress) {
+    const pct = (currentSlideIndex / (slides.length - 1)) * 100;
+    progress.style.width = pct + '%';
+  }
+}
+
+document.getElementById('btn-next').addEventListener('click', () => {
+  if (currentSlideIndex < slides.length - 1) {
+    currentSlideIndex++;
+    updateSlides();
+  }
+});
+
+document.getElementById('btn-prev').addEventListener('click', () => {
+  if (currentSlideIndex > 0) {
+    currentSlideIndex--;
+    updateSlides();
+  }
+});
+
+// Soporte nativo para flechas de teclado
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ') {
+    if (currentSlideIndex < slides.length - 1) {
+      currentSlideIndex++;
+      updateSlides();
+    }
+  } else if (e.key === 'ArrowLeft') {
+    if (currentSlideIndex > 0) {
+      currentSlideIndex--;
+      updateSlides();
+    }
+  }
+});
+
+// ── CHART.JS ─────────────────────────────────────
+const gridColor = 'rgba(26,64,96,.5)';
+const tickColor = '#7aa8c4';
+const defaults = {
+  font: { family: "'DM Mono', monospace", size: 10 },
+  color: tickColor
+};
+Chart.defaults.font = defaults.font;
+Chart.defaults.color = defaults.color;
+
+function fmt(n) {
+  if (Math.abs(n) >= 1e6) return '$' + (n / 1e6).toFixed(1) + 'M';
+  if (Math.abs(n) >= 1e3) return '$' + (n / 1e3).toFixed(0) + 'K';
+  return '$' + n.toFixed(0);
+}
+
+function initChart(target) {
+  if (target === 'resultados') {
+    const ctx = document.getElementById('chart-resultados');
+    if (!ctx || ctx.getAttribute('data-rendered')) return;
+    ctx.setAttribute('data-rendered', 'true');
+    
+    const meses = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+    
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: meses,
+        datasets: [
+          { 
+            label: 'Ventas Proyectadas 2026', 
+            data: [8269570.39, 8269570.39, 8269570.39, 2977045.34, 4961742.23, 4961742.23, 6946439.12, 7938787.57, 11908181.36, 11908181.36, 14885226.70, 7938787.57],
+            borderColor: 'rgba(0,200,255,.9)', backgroundColor: 'transparent', borderWidth: 2, pointRadius: 3, tension: .2
+          },
+          { 
+            label: 'EBITDA Proyectado 2026', 
+            data: [352333, 1552333, 1552333, -959569, -17605, -17605, 924358, 1395339, 3279266, 3279266, 4692211, 1395339],
+            borderColor: 'rgba(0,255,200,.9)', backgroundColor: 'transparent', borderWidth: 2, pointRadius: 3, tension: .2
+          },
+          { 
+            label: 'Utilidad Neta Proyectada 2026', 
+            data: [-534904, 665096, 665096, -1608642, -755990, -755990, 96662, 522987, 2228291, 2228291, 3507269, 522987],
+            borderColor: 'rgba(255,204,0,.9)', backgroundColor: 'transparent', borderWidth: 2, pointRadius: 3, tension: .2
+          }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'top' } },
+        scales: {
+          x: { grid: { color: gridColor }, ticks: { color: tickColor } },
+          y: { grid: { color: gridColor }, ticks: { color: tickColor, callback: v => fmt(v) } }
+        }
+      }
+    });
+  }
+
+  if (target === 'diagnostico') {
+    const ctx = document.getElementById('chart-radar');
+    if (!ctx || ctx.getAttribute('data-rendered')) return;
+    ctx.setAttribute('data-rendered', 'true');
+    new Chart(ctx, {
+      type: 'radar',
+      data: {
+        labels: ['Crecimiento\nVentas', 'Margen\nBruto', 'Rentabilidad\nNeta', 'Liquidez\nInmediata', 'Gestión\nCartera', 'Estructura\nDeuda'],
+        datasets: [
+          { label: '2024', data: [70, 51, 85, 50, 65, 60],
+            backgroundColor: 'rgba(0,200,255,.12)', borderColor: 'rgba(0,200,255,.7)', pointBackgroundColor: 'rgba(0,200,255,.9)', pointRadius: 4 },
+          { label: '2025', data: [95, 52, 35, 10, 20, 35],
+            backgroundColor: 'rgba(255,64,96,.12)', borderColor: 'rgba(255,64,96,.7)', pointBackgroundColor: 'rgba(255,64,96,.9)', pointRadius: 4 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'top' } },
+        scales: {
+          r: {
+            grid: { color: gridColor }, angleLines: { color: gridColor },
+            pointLabels: { color: tickColor, font: { size: 9 } },
+            ticks: { display: false }, min: 0, max: 100
+          }
+        }
+      }
+    });
+  }
+
+  if (target === 'proyeccion-base') {
+    const ctx = document.getElementById('chart-base');
+    if (!ctx || ctx.getAttribute('data-rendered')) return;
+    ctx.setAttribute('data-rendered', 'true');
+    const meses = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+    const saldosBase = [-478808, -1836141, -2384495, -919641, -209740, -3469233, -5995155, -8898554, -11823336, -14003856, -14339760, -12033330];
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: meses,
+        datasets: [{
+          label: 'Saldo en Bancos (Sin Plan)',
+          data: saldosBase,
+          borderColor: 'rgba(255,64,96,.9)', backgroundColor: 'rgba(255,64,96,.08)',
+          borderWidth: 2, pointRadius: 5, pointBackgroundColor: 'rgba(255,64,96,.9)',
+          fill: true, tension: .35
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'top' } },
+        scales: {
+          x: { grid: { color: gridColor }, ticks: { color: tickColor } },
+          y: { grid: { color: gridColor }, ticks: { color: tickColor, callback: v => fmt(v) } }
+        }
+      }
+    });
+  }
+
+  if (target === 'proyeccion-plan') {
+    const ctx = document.getElementById('chart-comparativo');
+    if (!ctx || ctx.getAttribute('data-rendered')) return;
+    ctx.setAttribute('data-rendered', 'true');
+    const meses = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+    const saldosBase = [-478808, -1836141, -2384495, -919641, -209740, -3469233, -5995155, -8898554, -11823336, -14003856, -14339760, -12033330];
+    const saldosPlan = [261194, -356137, -380216, 232855, 606995, -1929754, -3613851, -5417413, -6607255, -7251306, -6070587, -4053608];
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: meses,
+        datasets: [
+          { label: 'Sin Plan de Acción',
+            data: saldosBase,
+            borderColor: 'rgba(255,64,96,.9)', backgroundColor: 'rgba(255,64,96,.06)',
+            borderWidth: 2.5, pointRadius: 5, fill: true, tension: .35 },
+          { label: 'Con Plan de Acción',
+            data: saldosPlan,
+            borderColor: 'rgba(0,232,125,.9)', backgroundColor: 'rgba(0,232,125,.06)',
+            borderWidth: 2.5, pointRadius: 5, fill: true, tension: .35 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'top' } },
+        scales: {
+          x: { grid: { color: gridColor }, ticks: { color: tickColor } },
+          y: { grid: { color: gridColor }, ticks: { color: tickColor, callback: v => fmt(v) } }
+        }
+      }
+    });
+  }
+}
+
+// Inicialización de la diapositiva por defecto
+updateSlides();
+</script>
+</body>
+</html>
